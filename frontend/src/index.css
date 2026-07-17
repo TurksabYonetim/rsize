@@ -1,0 +1,302 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
+/*
+ * Rsize teması v2 - Flowbite Pro semantik token sistemi, OKLCH paletiyle.
+ * Marka: cyanotype / prusya mürekkebi (hue 252, koyu-doygun) - fotoğrafçılığın
+ * en eski baskı tekniğinden ilham; zemin saf nötr (kâğıt gibi), kroma yalnız
+ * eylem ve durumlarda konuşur.
+ * Dark mode `prefers-color-scheme` ile token düzeyinde değişir;
+ * bileşenlerde `dark:` utility'si gerekmez.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* metin */
+  --t-heading: oklch(0.18 0.02 252);
+  --t-body: oklch(0.38 0.02 252);
+  --t-body-subtle: oklch(0.52 0.015 252);
+  --t-fg-brand: oklch(0.4 0.1 252);
+  --t-fg-brand-strong: oklch(0.32 0.09 252);
+  --t-fg-success-strong: oklch(0.37 0.09 165);
+  --t-fg-danger: oklch(0.45 0.12 25);
+  --t-fg-danger-strong: oklch(0.38 0.11 25);
+  --t-fg-warning: oklch(0.44 0.11 65);
+  --t-fg-disabled: oklch(0.71 0.006 252);
+
+  /* zemin ve yüzeyler (saf nötr, kâğıt tonu) */
+  --t-neutral-primary: oklch(0.99 0.002 252);
+  --t-neutral-primary-soft: oklch(1 0 0);
+  --t-neutral-secondary: oklch(0.975 0.003 252);
+  --t-neutral-secondary-soft: oklch(0.978 0.0025 252);
+  --t-neutral-secondary-medium: oklch(0.955 0.004 252);
+  --t-neutral-tertiary: oklch(0.93 0.005 252);
+  --t-neutral-tertiary-medium: oklch(0.915 0.0055 252);
+  --t-neutral-quaternary: oklch(0.885 0.006 252);
+
+  /* marka - prusya mürekkebi */
+  --t-brand: oklch(0.36 0.1 252);
+  --t-brand-strong: oklch(0.3 0.09 252);
+  --t-brand-medium: oklch(0.8 0.05 252);
+  --t-brand-soft: oklch(0.92 0.025 252);
+  --t-brand-softer: oklch(0.965 0.012 252);
+
+  /* durum renkleri - success hue165 · warning hue65 · danger hue25, kroma ≤ 0.12 */
+  --t-success: oklch(0.52 0.12 165);
+  --t-success-strong: oklch(0.46 0.11 165);
+  --t-success-medium: oklch(0.9 0.06 165);
+  --t-success-soft: oklch(0.962 0.03 165);
+  --t-danger: oklch(0.51 0.12 25);
+  --t-danger-strong: oklch(0.45 0.11 25);
+  --t-danger-medium: oklch(0.9 0.05 25);
+  --t-danger-soft: oklch(0.962 0.018 25);
+  --t-warning: oklch(0.62 0.12 65);
+  --t-warning-strong: oklch(0.53 0.11 65);
+  --t-warning-medium: oklch(0.92 0.06 65);
+  --t-warning-soft: oklch(0.968 0.028 65);
+
+  /* çizgiler */
+  --t-border-default: oklch(0.92 0.004 252);
+  --t-border-default-medium: oklch(0.89 0.005 252);
+  --t-border-default-strong: oklch(0.85 0.007 252);
+  --t-border-brand-subtle: oklch(0.85 0.05 252);
+  --t-border-success-subtle: oklch(0.88 0.06 165);
+  --t-border-danger-subtle: oklch(0.89 0.05 25);
+  --t-border-warning-subtle: oklch(0.89 0.06 65);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* metin - hiyerarşi L: 0.93 / 0.75 / 0.60 (mürekkep gecesi zemin üstünde) */
+    --t-heading: oklch(0.93 0.006 252);
+    --t-body: oklch(0.75 0.012 252);
+    --t-body-subtle: oklch(0.6 0.012 252);
+    --t-fg-brand: oklch(0.72 0.09 252);
+    --t-fg-brand-strong: oklch(0.8 0.08 252);
+    --t-fg-success-strong: oklch(0.82 0.09 165);
+    --t-fg-danger: oklch(0.74 0.12 25);
+    --t-fg-danger-strong: oklch(0.8 0.1 25);
+    --t-fg-warning: oklch(0.82 0.1 65);
+    --t-fg-disabled: oklch(0.5 0.008 252);
+
+    /* zemin: mürekkep gecesi (saf siyah değil); yüzeyler 0.19-0.24 bandı */
+    --t-neutral-primary: oklch(0.16 0.015 252);
+    --t-neutral-primary-soft: oklch(0.19 0.01 252);
+    --t-neutral-secondary: oklch(0.2 0.01 252);
+    --t-neutral-secondary-soft: oklch(0.195 0.009 252);
+    --t-neutral-secondary-medium: oklch(0.21 0.01 252);
+    --t-neutral-tertiary: oklch(0.225 0.011 252);
+    --t-neutral-tertiary-medium: oklch(0.235 0.011 252);
+    --t-neutral-quaternary: oklch(0.24 0.012 252);
+
+    /* marka - aydınlanır; buton zemini beyaz metinle AA sağlayacak L'de sabitlenir */
+    --t-brand: oklch(0.55 0.1 252);
+    --t-brand-strong: oklch(0.48 0.1 252);
+    --t-brand-medium: oklch(0.4 0.075 252);
+    --t-brand-soft: oklch(0.3 0.05 252);
+    --t-brand-softer: oklch(0.24 0.035 252);
+
+    /* durum renkleri - aynı hue aileleri, karanlık zeminde parlaklık L artar */
+    --t-success: oklch(0.56 0.12 165);
+    --t-success-strong: oklch(0.61 0.12 165);
+    --t-success-medium: oklch(0.36 0.06 165);
+    --t-success-soft: oklch(0.24 0.03 165);
+    --t-danger: oklch(0.55 0.11 25);
+    --t-danger-strong: oklch(0.6 0.11 25);
+    --t-danger-medium: oklch(0.37 0.08 25);
+    --t-danger-soft: oklch(0.235 0.035 25);
+    --t-warning: oklch(0.6 0.12 65);
+    --t-warning-strong: oklch(0.66 0.12 65);
+    --t-warning-medium: oklch(0.37 0.07 65);
+    --t-warning-soft: oklch(0.235 0.035 65);
+
+    --t-border-default: oklch(0.27 0.005 252);
+    --t-border-default-medium: oklch(0.3 0.006 252);
+    --t-border-default-strong: oklch(0.36 0.007 252);
+    --t-border-brand-subtle: oklch(0.4 0.07 252);
+    --t-border-success-subtle: oklch(0.38 0.06 165);
+    --t-border-danger-subtle: oklch(0.4 0.08 25);
+    --t-border-warning-subtle: oklch(0.4 0.06 65);
+  }
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", var(--font-sans);
+
+  /* tek radius dili */
+  --radius-base: 0.625rem;
+
+  /* metin renkleri */
+  --color-heading: var(--t-heading);
+  --color-body: var(--t-body);
+  --color-body-subtle: var(--t-body-subtle);
+  --color-fg-brand: var(--t-fg-brand);
+  --color-fg-brand-strong: var(--t-fg-brand-strong);
+  --color-fg-success-strong: var(--t-fg-success-strong);
+  --color-fg-danger: var(--t-fg-danger);
+  --color-fg-danger-strong: var(--t-fg-danger-strong);
+  --color-fg-warning: var(--t-fg-warning);
+  --color-fg-disabled: var(--t-fg-disabled);
+
+  /* zemin renkleri */
+  --color-neutral-primary: var(--t-neutral-primary);
+  --color-neutral-primary-soft: var(--t-neutral-primary-soft);
+  --color-neutral-secondary: var(--t-neutral-secondary);
+  --color-neutral-secondary-soft: var(--t-neutral-secondary-soft);
+  --color-neutral-secondary-medium: var(--t-neutral-secondary-medium);
+  --color-neutral-tertiary: var(--t-neutral-tertiary);
+  --color-neutral-tertiary-medium: var(--t-neutral-tertiary-medium);
+  --color-neutral-quaternary: var(--t-neutral-quaternary);
+
+  --color-brand: var(--t-brand);
+  --color-brand-strong: var(--t-brand-strong);
+  --color-brand-medium: var(--t-brand-medium);
+  --color-brand-soft: var(--t-brand-soft);
+  --color-brand-softer: var(--t-brand-softer);
+
+  --color-success: var(--t-success);
+  --color-success-strong: var(--t-success-strong);
+  --color-success-medium: var(--t-success-medium);
+  --color-success-soft: var(--t-success-soft);
+  --color-danger: var(--t-danger);
+  --color-danger-strong: var(--t-danger-strong);
+  --color-danger-medium: var(--t-danger-medium);
+  --color-danger-soft: var(--t-danger-soft);
+  --color-warning: var(--t-warning);
+  --color-warning-strong: var(--t-warning-strong);
+  --color-warning-medium: var(--t-warning-medium);
+  --color-warning-soft: var(--t-warning-soft);
+
+  /* çizgi renkleri */
+  --color-default: var(--t-border-default);
+  --color-default-medium: var(--t-border-default-medium);
+  --color-default-strong: var(--t-border-default-strong);
+  --color-brand-subtle: var(--t-border-brand-subtle);
+  --color-success-subtle: var(--t-border-success-subtle);
+  --color-danger-subtle: var(--t-border-danger-subtle);
+  --color-warning-subtle: var(--t-border-warning-subtle);
+
+  /* motion - emil-design: doğal ease-out, UI 150-250ms (DESIGN.md MOTION 4) */
+  --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Kalite slider başparmağı marka renginde (Flowbite plugin varsayılanını ezer) */
+input[type="range"]::-webkit-slider-thumb {
+  background-color: var(--t-brand);
+}
+input[type="range"]::-moz-range-thumb {
+  background-color: var(--t-brand);
+}
+input[type="range"]:disabled::-webkit-slider-thumb {
+  background-color: var(--t-fg-disabled);
+}
+input[type="range"]:disabled::-moz-range-thumb {
+  background-color: var(--t-fg-disabled);
+}
+
+/* Basılabilir öğe geri bildirimi - emil-design: :active scale(0.985) */
+.pressable {
+  transition: transform 160ms var(--ease-out-strong);
+}
+.pressable:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Kart giriş animasyonu - ease-out, 250ms, küçük mesafe */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+.card-in { animation: card-in 250ms var(--ease-out-strong) both; }
+
+/* Yapışkan indirme çubuğu girişi - @starting-style ile kesintisiz geçiş */
+.bar-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 250ms var(--ease-out-strong), transform 250ms var(--ease-out-strong);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Kaldırılmış yüzey gölgesi - marka tonuna boyalı, yumuşak (DESIGN.md §Gölge) */
+.shadow-lifted {
+  box-shadow: 0 8px 30px -12px color-mix(in oklch, var(--t-brand) 25%, transparent);
+}
+
+/* İlerleme çubuğu geçişi */
+.progress-fill { transition: width 200ms ease-out; }
+
+/* Belirsiz ilerleme (sunucu işlerken) - kayan şerit */
+@keyframes progress-slide {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(400%); }
+}
+.progress-indeterminate {
+  width: 25%;
+  animation: progress-slide 1.1s ease-in-out infinite;
+}
+
+/* Şeffaf sonuç önizlemesi için satranç deseni */
+.seffaf-zemin {
+  --kare: oklch(0.87 0 0);
+  background-color: oklch(1 0 0);
+  background-image:
+    linear-gradient(45deg, var(--kare) 25%, transparent 25%, transparent 75%, var(--kare) 75%),
+    linear-gradient(45deg, var(--kare) 25%, transparent 25%, transparent 75%, var(--kare) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+@media (prefers-color-scheme: dark) {
+  .seffaf-zemin {
+    --kare: oklch(0.38 0 0);
+    background-color: oklch(0.24 0 0);
+  }
+}
+
+/* Hero yıkaması - DESIGN.md tek gradyan istisnası: çok hafif radyal, --t-brand-softer → şeffaf */
+.hero-yikamasi {
+  background-image: radial-gradient(60% 55% at 50% 0%, var(--t-brand-softer), transparent 70%);
+}
+
+/* Akordiyon içerik geçişi - grid-template-rows tekniği (height: auto animasyonu yerine) */
+.acordiyon-icerik {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-out-strong);
+}
+.acordiyon-icerik > * {
+  overflow: hidden;
+}
+.acordiyon-icerik.acordiyon-icerik-acik {
+  grid-template-rows: 1fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-in { animation: card-in 200ms ease both; animation-name: card-in-fade; }
+  @keyframes card-in-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .bar-in { transition: opacity 200ms ease; @starting-style { transform: none; } }
+  .pressable, .pressable:active { transition: none; transform: none; }
+  .progress-fill { transition: none; }
+  .progress-indeterminate {
+    width: 100%;
+    animation: progress-pulse 1.6s ease-in-out infinite;
+    transform: none;
+  }
+  @keyframes progress-pulse {
+    0%, 100% { opacity: 0.4; }
+    50%      { opacity: 1; }
+  }
+  .acordiyon-icerik { transition: none; }
+  .surukleme-alani { transition-property: background-color, border-color, box-shadow; }
+  .sss-ok { transition: none; }
+}
